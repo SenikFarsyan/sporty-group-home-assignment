@@ -1,48 +1,42 @@
-# sporty-leagues
+# Sports Leagues
 
-This template should help get you started developing with Vue 3 in Vite.
+A single-page app that lists sports leagues from [TheSportsDB](https://www.thesportsdb.com/free_sports_api), with search, a sport filter, and click-to-reveal season badges.
 
-## Recommended IDE Setup
+Built with **Vue 3 + TypeScript + Pinia + Vite**, tested with **Vitest**.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+**Live demo:** <https://senikfarsyan.github.io/sporty-group-home-assignment/>
 
-## Recommended Browser Setup
+Design decisions and AI tool usage are documented in [NOTES.md](./NOTES.md).
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Running it
 
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+Requires Node `^22.18.0 || >=24` (developed on Node 24).
 
 ```sh
 npm install
+npm run dev        # http://localhost:5173
 ```
 
-### Compile and Hot-Reload for Development
+Other commands:
 
 ```sh
-npm run dev
+npm run test:unit  # Vitest (10 tests: filtering + caching contract)
+npm run build      # type-check + production build
+npm run preview    # serve the production build locally
 ```
 
-### Type-Check, Compile and Minify for Production
+No environment variables are needed — TheSportsDB's free tier authenticates with the public key `3` in the URL path, so there is nothing secret to configure.
 
-```sh
-npm run build
-```
+## Features
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+- Fetches and displays all leagues (`strLeague`, `strSport`, `strLeagueAlternate`)
+- Search filters by league name **and alternate names** — typing "EPL" finds the English Premier League
+- Sport dropdown (example sports plus any found in the data), AND-combined with search
+- Clicking a league reveals its season badge (first season with a badge); clicking again collapses it
+- All API responses are cached in memory — repeat and concurrent requests for the same resource produce exactly one network call (open DevTools and click a league twice to verify)
+- Loading, error-with-retry, and empty states for both the list and each badge
+- Responsive grid layout; cards are real buttons (keyboard accessible, `aria-expanded`)
 
-```sh
-npm run test:unit
-```
+## A note on the free-tier API
+
+As of July 2026, TheSportsDB's free tier caps `all_leagues.php` at **10 records** (all Soccer) and strips the `strLeagueAlternate` field — the documented free limit is 10 vs 3000 for premium. This app recovers alternate names with one `lookupleague.php` call per league, bounded and fault-tolerant (see NOTES.md), and derives the sport dropdown from the response, so the UI stays correct for both the current truncated data and the full premium catalog.

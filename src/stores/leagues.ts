@@ -20,10 +20,6 @@ export const useLeaguesStore = defineStore('leagues', () => {
   const selectedSport = ref('')
   const badges = reactive(new Map<string, BadgeState>())
 
-  /**
-   * The assignment's example sports are always offered; sports found in the
-   * data are merged in, so a richer catalog (premium key) stays filterable.
-   */
   const BASE_SPORT_OPTIONS = ['Basketball', 'Motorsport', 'Soccer']
   const sports = computed(() =>
     [...new Set([...BASE_SPORT_OPTIONS, ...leagues.value.map((l) => l.strSport)])].sort((a, b) =>
@@ -31,11 +27,6 @@ export const useLeaguesStore = defineStore('leagues', () => {
     ),
   )
 
-  /**
-   * Search matches the league name and its alternate names ("EPL" should
-   * find the English Premier League), combined with the sport filter.
-   * Derived state: a single computed, nothing to keep in sync manually.
-   */
   const filteredLeagues = computed(() => {
     const query = searchQuery.value.trim().toLowerCase()
     return leagues.value.filter((league) => {
@@ -53,18 +44,13 @@ export const useLeaguesStore = defineStore('leagues', () => {
     try {
       leagues.value = await fetchAllLeagues()
       listStatus.value = 'ready'
-      void enrichWithAlternateNames()
+      void loadAlternateNames()
     } catch {
       listStatus.value = 'error'
     }
   }
 
-  /**
-   * Best-effort, non-blocking: the list renders immediately from
-   * all_leagues.php and alternate names stream in as lookups resolve.
-   * A failed lookup simply leaves that league's alternate name absent.
-   */
-  async function enrichWithAlternateNames(): Promise<void> {
+  async function loadAlternateNames(): Promise<void> {
     if (leagues.value.length > ENRICHMENT_MAX_LEAGUES) return
     await Promise.allSettled(
       leagues.value.map(async (league) => {

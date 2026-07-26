@@ -1,9 +1,3 @@
-/**
- * TheSportsDB entities, reduced to the fields this app consumes.
- *
- * Note: the free-tier all_leagues.php response omits strLeagueAlternate
- * (it is only present on lookupleague.php), so the field is optional.
- */
 export interface League {
   idLeague: string
   strLeague: string
@@ -16,7 +10,6 @@ export interface Season {
   strBadge: string | null
 }
 
-/** Shared by all_leagues.php and lookupleague.php — same envelope. */
 export interface LeaguesResponse {
   leagues: League[] | null
 }
@@ -29,8 +22,6 @@ export type BadgeStatus = 'loading' | 'ready' | 'empty' | 'error'
 
 export interface BadgeState {
   status: BadgeStatus
-  /** Badge image URL, set when status is 'ready'. */
   url?: string
-  /** Season label the badge belongs to, e.g. "1992-1993". */
   season?: string
 }
