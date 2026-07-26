@@ -21,12 +21,7 @@ function toggle() {
 
 <template>
   <article class="card">
-    <button
-      class="card-toggle"
-      type="button"
-      :aria-expanded="expanded"
-      @click="toggle"
-    >
+    <button class="card-toggle" type="button" :aria-expanded="expanded" @click="toggle">
       <h2 class="name">{{ league.strLeague }}</h2>
       <span class="sport">{{ league.strSport }}</span>
       <p v-if="league.strLeagueAlternate" class="alternate">

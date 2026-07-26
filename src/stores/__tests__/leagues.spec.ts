@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { useLeaguesStore } from '../leagues'
-import { clearCache } from '@/api/cache'
+import { clearCache } from '@/utils/promiseCache'
 import type { League, Season } from '@/types'
 
 const LEAGUES: League[] = [
@@ -72,8 +72,13 @@ describe('filteredLeagues', () => {
     expect(store.filteredLeagues.map((l) => l.strLeague)).toEqual(['English Premier League'])
   })
 
-  it('derives sport options from the data, sorted', () => {
-    expect(storeWithLeagues().sports).toEqual(['Basketball', 'Motorsport', 'Soccer'])
+  it('always offers the base sport options, merged with sports from the data', () => {
+    const store = useLeaguesStore()
+    store.leagues = [
+      { idLeague: '1', strLeague: 'A', strSport: 'Soccer' },
+      { idLeague: '2', strLeague: 'B', strSport: 'Ice Hockey' },
+    ]
+    expect(store.sports).toEqual(['Basketball', 'Ice Hockey', 'Motorsport', 'Soccer'])
   })
 })
 

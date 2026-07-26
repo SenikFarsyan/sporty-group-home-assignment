@@ -1,6 +1,6 @@
 import { computed, reactive, ref } from 'vue'
 import { defineStore } from 'pinia'
-import { fetchAllLeagues, fetchLeagueDetails, fetchSeasonBadges } from '@/api/sportsdb'
+import { fetchAllLeagues, fetchLeagueDetails, fetchSeasonBadges } from '@/services/sportsDbService'
 import type { BadgeState, League } from '@/types'
 
 /**
@@ -20,9 +20,15 @@ export const useLeaguesStore = defineStore('leagues', () => {
   const selectedSport = ref('')
   const badges = reactive(new Map<string, BadgeState>())
 
-  /** Dropdown options derived from the data rather than hardcoded. */
+  /**
+   * The assignment's example sports are always offered; sports found in the
+   * data are merged in, so a richer catalog (premium key) stays filterable.
+   */
+  const BASE_SPORT_OPTIONS = ['Basketball', 'Motorsport', 'Soccer']
   const sports = computed(() =>
-    [...new Set(leagues.value.map((l) => l.strSport))].sort((a, b) => a.localeCompare(b)),
+    [...new Set([...BASE_SPORT_OPTIONS, ...leagues.value.map((l) => l.strSport)])].sort((a, b) =>
+      a.localeCompare(b),
+    ),
   )
 
   /**

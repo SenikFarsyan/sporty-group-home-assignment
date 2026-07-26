@@ -24,6 +24,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npx eslint .
+      - run: npx prettier --check src/
       - run: npm run test:unit -- --run
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3

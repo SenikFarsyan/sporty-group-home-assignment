@@ -26,9 +26,7 @@ function onError() {
 
 <template>
   <div class="badge-area">
-    <p v-if="!badge || badge.status === 'loading'" class="state" role="status">
-      Loading badge…
-    </p>
+    <p v-if="!badge || badge.status === 'loading'" class="state" role="status">Loading badge…</p>
     <p v-else-if="badge.status === 'empty'" class="state">No badge available</p>
     <p v-else-if="badge.status === 'error' || failed" class="state" role="alert">
       Couldn’t load badge

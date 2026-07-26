@@ -1,11 +1,5 @@
-import type {
-  AllLeaguesResponse,
-  League,
-  LookupLeagueResponse,
-  Season,
-  SeasonsResponse,
-} from '@/types'
-import { dedupe } from './cache'
+import type { League, LeaguesResponse, Season, SeasonsResponse } from '@/types'
+import { dedupe } from '@/utils/promiseCache'
 
 // TheSportsDB authenticates via a key segment in the URL. "3" is the public
 // free-tier key from the assignment brief, so hardcoding it is intentional —
@@ -22,13 +16,13 @@ async function getJson<T>(path: string): Promise<T> {
 
 export function fetchAllLeagues(): Promise<League[]> {
   return dedupe('all_leagues', () =>
-    getJson<AllLeaguesResponse>('all_leagues.php').then((r) => r.leagues ?? []),
+    getJson<LeaguesResponse>('all_leagues.php').then((r) => r.leagues ?? []),
   )
 }
 
 export function fetchLeagueDetails(id: string): Promise<League | null> {
   return dedupe(`league:${id}`, () =>
-    getJson<LookupLeagueResponse>(`lookupleague.php?id=${id}`).then((r) => r.leagues?.[0] ?? null),
+    getJson<LeaguesResponse>(`lookupleague.php?id=${id}`).then((r) => r.leagues?.[0] ?? null),
   )
 }
 

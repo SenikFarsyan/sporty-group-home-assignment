@@ -9,10 +9,7 @@ export default defineConfig(({ mode }) => ({
   // Served from https://<user>.github.io/sporty-group-home-assignment/ on
   // GitHub Pages, which needs a matching base path for asset URLs.
   base: mode === 'production' ? '/sporty-group-home-assignment/' : '/',
-  plugins: [
-    vue(),
-    vueDevTools(),
-  ],
+  plugins: [vue(), vueDevTools()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

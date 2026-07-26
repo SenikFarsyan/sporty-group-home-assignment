@@ -16,11 +16,8 @@ export interface Season {
   strBadge: string | null
 }
 
-export interface AllLeaguesResponse {
-  leagues: League[] | null
-}
-
-export interface LookupLeagueResponse {
+/** Shared by all_leagues.php and lookupleague.php — same envelope. */
+export interface LeaguesResponse {
   leagues: League[] | null
 }
 
