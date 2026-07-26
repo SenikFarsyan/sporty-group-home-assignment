@@ -1,47 +1,59 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+import { onMounted } from 'vue'
+import { useLeaguesStore } from '@/stores/leagues'
+import LeagueFilters from '@/components/LeagueFilters.vue'
+import LeagueList from '@/components/LeagueList.vue'
+
+const store = useLeaguesStore()
+
+onMounted(() => {
+  store.loadLeagues()
+})
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
+  <div class="page">
+    <header class="header">
+      <h1>Sports Leagues</h1>
+      <p class="subtitle">
+        Browse leagues, filter by name or sport, click one for its season badge.
+      </p>
+    </header>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
-  <main>
-    <TheWelcome />
-  </main>
+    <main>
+      <LeagueFilters
+        v-model:search="store.searchQuery"
+        v-model:sport="store.selectedSport"
+        :sports="store.sports"
+      />
+      <LeagueList
+        :leagues="store.filteredLeagues"
+        :total="store.leagues.length"
+        :status="store.listStatus"
+        @retry="store.loadLeagues"
+      />
+    </main>
+  </div>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
+.page {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-8);
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+.header {
+  margin-bottom: var(--space-6);
 }
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
+h1 {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
 
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+.subtitle {
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
 }
 </style>
